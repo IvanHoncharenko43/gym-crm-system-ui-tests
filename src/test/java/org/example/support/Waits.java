@@ -11,18 +11,10 @@ public final class Waits {
     }
 
     public static By testId(String testId) {
-        return By.cssSelector("[data-testid='" + testId + "']");
+        return By.cssSelector("[data-testid='" + testId + "']"); // Locates by data-testid
     }
 
     public static WebElement visible(WebDriverWait wait, String testId) {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(testId(testId)));
-    }
-
-    public static WebElement clickable(WebDriverWait wait, String testId) {
-        return wait.until(ExpectedConditions.elementToBeClickable(testId(testId)));
-    }
-
-    public static void urlContains(WebDriverWait wait, String fragment) {
-        wait.until(ExpectedConditions.urlContains(fragment));
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(testId(testId))); // Waits until the element is in the page and shown.
     }
 }

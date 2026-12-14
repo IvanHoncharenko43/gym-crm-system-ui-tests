@@ -10,7 +10,7 @@ public class TrainingDetailsPage extends BasePage {
     }
 
     public static TrainingDetailsPage open(WebDriver driver, WebDriverWait wait, long trainingId) {
-        openPath(driver, "/trainings/" + trainingId);
+        openPath(driver, "/trainings/" + trainingId); // Opens the training details directly by id.
         return new TrainingDetailsPage(driver, wait);
     }
 
@@ -51,22 +51,17 @@ public class TrainingDetailsPage extends BasePage {
     }
 
     public TrainingEditPage edit() {
-        clickAndWaitForNewPage("btn-edit");
+        clickAndWaitForNewPage("btn-edit"); // Clicks "Edit" and waits for the edit form.
         return new TrainingEditPage(driver, wait);
     }
 
     public TrainingCancelPage cancelTraining() {
-        clickAndWaitForNewPage("btn-cancel-training");
+        clickAndWaitForNewPage("btn-cancel-training"); // Clicks "Cancel training" and waits for the confirmation page.
         return new TrainingCancelPage(driver, wait);
     }
 
     public TraineeTrainingsPage backToTraineeTrainings() {
-        clickAndWaitForNewPage("link-back");
+        clickAndWaitForNewPage("link-back"); // Clicks "Back to trainings" and waits for the trainee's list.
         return new TraineeTrainingsPage(driver, wait);
-    }
-
-    public TrainerTrainingsPage backToTrainerTrainings() {
-        clickAndWaitForNewPage("link-back");
-        return new TrainerTrainingsPage(driver, wait);
     }
 }

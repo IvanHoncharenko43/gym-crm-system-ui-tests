@@ -18,7 +18,7 @@ public class RegistrationSuccessPage extends BasePage {
     }
 
     public LoginPage goToLogin() {
-        clickAndWaitForNewPage("btn-go-to-login");
+        clickAndWaitForNewPage("btn-go-to-login"); // Clicks "Go to login" and waits for the login page.
         return new LoginPage(driver, wait);
     }
 }

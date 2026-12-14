@@ -10,19 +10,19 @@ public class ChangePasswordPage extends BasePage {
     }
 
     public ChangePasswordPage fill(String currentPassword, String newPassword, String confirmPassword) {
-        type("input-currentPassword", currentPassword);
-        type("input-newPassword", newPassword);
-        type("input-confirmPassword", confirmPassword);
+        type("input-currentPassword", currentPassword); // Types the current password.
+        type("input-newPassword", newPassword); // Types the new password.
+        type("input-confirmPassword", confirmPassword); // Types the new password confirmation.
         return this;
     }
 
     public LoginPage submit() {
-        clickAndWaitForNewPage("btn-save");
+        clickAndWaitForNewPage("btn-save"); // Submits the change; the session ends and the login page loads.
         return new LoginPage(driver, wait);
     }
 
     public ChangePasswordPage submitExpectingErrors() {
-        clickAndWaitForNewPage("btn-save");
+        clickAndWaitForNewPage("btn-save"); // Submits the form and waits until the same page is rendered again with errors.
         return new ChangePasswordPage(driver, wait);
     }
 

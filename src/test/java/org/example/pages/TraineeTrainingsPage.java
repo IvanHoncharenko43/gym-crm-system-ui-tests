@@ -13,14 +13,14 @@ public class TraineeTrainingsPage extends BasePage {
     }
 
     public static TraineeTrainingsPage open(WebDriver driver, WebDriverWait wait) {
-        openPath(driver, "/trainee/trainings");
+        openPath(driver, "/trainee/trainings"); // Opens the trainee's trainings list by URL.
         return new TraineeTrainingsPage(driver, wait);
     }
 
     public TraineeTrainingsPage filter(String trainerName, String trainingType) {
-        type("filter-trainerName", trainerName);
-        selectValue("filter-trainingType", trainingType);
-        clickAndWaitForNewPage("btn-apply-filters");
+        type("filter-trainerName", trainerName); // Types the trainer name filter.
+        selectValue("filter-trainingType", trainingType); // Selects the training type filter.
+        clickAndWaitForNewPage("btn-apply-filters"); // Applies the filters and waits for the reloaded list.
         return new TraineeTrainingsPage(driver, wait);
     }
 
@@ -53,12 +53,7 @@ public class TraineeTrainingsPage extends BasePage {
     }
 
     public TrainingDetailsPage openDetails(String trainingName) {
-        clickAndWaitForNewPage(table.detailsLink(trainingName));
+        clickAndWaitForNewPage(table.detailsLink(trainingName)); // Clicks the training name in its row and waits for the details page.
         return new TrainingDetailsPage(driver, wait);
-    }
-
-    public AddTrainingPage goToAddTraining() {
-        clickAndWaitForNewPage("btn-add-training");
-        return new AddTrainingPage(driver, wait);
     }
 }

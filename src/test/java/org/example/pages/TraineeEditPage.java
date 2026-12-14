@@ -10,27 +10,27 @@ public class TraineeEditPage extends BasePage {
     }
 
     public TraineeEditPage changeLastName(String lastName) {
-        type("input-lastName", lastName);
+        type("input-lastName", lastName); // Replaces the prefilled last name.
         return this;
     }
 
     public TraineeEditPage changeAddress(String address) {
-        type("input-address", address);
+        type("input-address", address); // Replaces the prefilled address.
         return this;
     }
 
     public TraineeProfilePage save() {
-        clickAndWaitForNewPage("btn-save");
+        clickAndWaitForNewPage("btn-save"); // Saves the form and waits for the profile.
         return new TraineeProfilePage(driver, wait);
     }
 
     public TraineeEditPage saveExpectingErrors() {
-        clickAndWaitForNewPage("btn-save");
+        clickAndWaitForNewPage("btn-save"); // Saves the form and waits until the edit page is rendered again with errors.
         return new TraineeEditPage(driver, wait);
     }
 
     public TraineeProfilePage cancel() {
-        clickAndWaitForNewPage("btn-cancel");
+        clickAndWaitForNewPage("btn-cancel"); // Clicks "Cancel" and waits for the profile.
         return new TraineeProfilePage(driver, wait);
     }
 

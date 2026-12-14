@@ -18,12 +18,12 @@ public class TraineeDeletePage extends BasePage {
     }
 
     public TraineeProfilePage keepProfile() {
-        clickAndWaitForNewPage("btn-cancel");
+        clickAndWaitForNewPage("btn-cancel"); // Clicks "Cancel" and waits for the profile, which is kept.
         return new TraineeProfilePage(driver, wait);
     }
 
     public LoginPage confirmDelete() {
-        clickAndWaitForNewPage("btn-confirm-delete");
+        clickAndWaitForNewPage("btn-confirm-delete"); // Confirms the deletion; the user is logged out to the login page.
         return new LoginPage(driver, wait);
     }
 }

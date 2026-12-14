@@ -23,11 +23,11 @@ public abstract class BasePage {
         this.driver = driver;
         this.wait = wait;
         this.rootTestId = rootTestId;
-        Waits.visible(wait, rootTestId);
+        Waits.visible(wait, rootTestId); // Waits for the page root, so every page object starts on a loaded page.
     }
 
     protected static void openPath(WebDriver driver, String path) {
-        driver.get(url(path));
+        driver.get(url(path)); // Opens the page by URL and blocks until the browser has loaded it.
     }
 
     public static String url(String path) {
@@ -39,7 +39,7 @@ public abstract class BasePage {
     }
 
     protected WebElement find(String testId) {
-        return driver.findElement(testId(testId));
+        return driver.findElement(testId(testId)); // Finds the element now, without waiting; fails if it is not in the page.
     }
 
     protected WebElement visible(String testId) {
@@ -51,32 +51,32 @@ public abstract class BasePage {
     }
 
     protected String text(String testId) {
-        return visible(testId).getText().trim();
+        return visible(testId).getText().trim(); // Reads the visible text after waiting for the element to be shown.
     }
 
     protected String value(String testId) {
-        String value = find(testId).getDomProperty("value");
+        String value = find(testId).getDomProperty("value"); // Reads the current input value (what the user sees)
         return value == null ? "" : value;
     }
 
     protected String cellInRow(String rowTestId, String column) {
-        return find(rowTestId).findElement(testId("cell-" + column)).getText().trim();
+        return find(rowTestId).findElement(testId("cell-" + column)).getText().trim(); // Searches the cell inside the row, because cell testids repeat in every row.
     }
 
     protected String selectedValue(String testId) {
-        String value = new Select(find(testId)).getFirstSelectedOption().getDomProperty("value");
+        String value = new Select(find(testId)).getFirstSelectedOption().getDomProperty("value"); // Reads the value of the selected option of the select.
         return value == null ? "" : value;
     }
 
     protected void selectValue(String testId, String value) {
-        new Select(find(testId)).selectByValue(value == null ? "" : value);
+        new Select(find(testId)).selectByValue(value == null ? "" : value); // Selects the option by its value; "" is the empty "All" / "Choose..." option.
     }
 
     protected void type(String testId, String text) {
         WebElement input = find(testId);
-        input.clear();
+        input.clear(); // Clears the field first, so prefilled values are replaced, not appended to.
         if (text != null && !text.isEmpty()) {
-            input.sendKeys(text);
+            input.sendKeys(text); // Types the text like a user.
         }
     }
 
@@ -89,9 +89,9 @@ public abstract class BasePage {
     }
 
     protected void clickAndWaitForNewPage(WebElement element) {
-        WebElement root = find(rootTestId);
-        element.click();
-        wait.until(driver -> isDetached(root));
+        WebElement root = find(rootTestId); // Remembers the root of the current page before leaving it.
+        element.click(); // Clicks the link or button that loads the next page.
+        wait.until(driver -> isDetached(root)); // Waits until the old page root is gone, so the next page object never reads the old page.
     }
 
     private static boolean isDetached(WebElement element) {
@@ -140,10 +140,6 @@ public abstract class BasePage {
 
     public String flashInfo() {
         return text("flash-info");
-    }
-
-    public String flashError() {
-        return text("flash-error");
     }
 
     public boolean isFlashSuccessDisplayed() {

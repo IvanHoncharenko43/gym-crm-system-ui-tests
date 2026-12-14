@@ -10,12 +10,8 @@ public class TrainerProfilePage extends BasePage {
     }
 
     public static TrainerProfilePage open(WebDriver driver, WebDriverWait wait) {
-        openPath(driver, "/trainer/profile");
+        openPath(driver, "/trainer/profile"); // Opens the trainer profile by URL.
         return new TrainerProfilePage(driver, wait);
-    }
-
-    public String firstName() {
-        return text("text-firstName");
     }
 
     public String lastName() {
@@ -36,7 +32,7 @@ public class TrainerProfilePage extends BasePage {
 
     public boolean hasTrainee(String traineeUsername) {
         return isPresent("table-trainees")
-                && !find("table-trainees").findElements(testId("trainee-row-" + traineeUsername)).isEmpty();
+                && !find("table-trainees").findElements(testId("trainee-row-" + traineeUsername)).isEmpty(); // Looks for the trainee's row inside the trainees table only.
     }
 
     public String traineeCell(String traineeUsername, String column) {
@@ -48,7 +44,7 @@ public class TrainerProfilePage extends BasePage {
     }
 
     public TrainerTrainingsPage goToTrainings() {
-        clickAndWaitForNewPage("btn-trainings");
+        clickAndWaitForNewPage("btn-trainings"); // Clicks "Trainings" and waits for the trainer's trainings list.
         return new TrainerTrainingsPage(driver, wait);
     }
 }

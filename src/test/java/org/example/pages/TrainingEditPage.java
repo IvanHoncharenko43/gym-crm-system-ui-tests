@@ -12,32 +12,32 @@ public class TrainingEditPage extends BasePage {
     }
 
     public TrainingEditPage changeName(String trainingName) {
-        type("input-trainingName", trainingName);
+        type("input-trainingName", trainingName); // Replaces the prefilled training name.
         return this;
     }
 
     public TrainingEditPage changeDate(LocalDate date) {
-        setDate("input-trainingDate", date);
+        setDate("input-trainingDate", date); // Replaces the training date without depending on the browser locale.
         return this;
     }
 
     public TrainingEditPage changeDuration(String durationMinutes) {
-        type("input-duration", durationMinutes);
+        type("input-duration", durationMinutes); // Replaces the prefilled duration.
         return this;
     }
 
     public TrainingDetailsPage save() {
-        clickAndWaitForNewPage("btn-save");
+        clickAndWaitForNewPage("btn-save"); // Saves the changes and waits for the details page.
         return new TrainingDetailsPage(driver, wait);
     }
 
     public TrainingEditPage saveExpectingErrors() {
-        clickAndWaitForNewPage("btn-save");
+        clickAndWaitForNewPage("btn-save"); // Saves the form and waits until the edit page is rendered again with errors.
         return new TrainingEditPage(driver, wait);
     }
 
     public TrainingDetailsPage discardChanges() {
-        clickAndWaitForNewPage("btn-cancel");
+        clickAndWaitForNewPage("btn-cancel"); // Clicks the form's "Cancel" and waits for the details page.
         return new TrainingDetailsPage(driver, wait);
     }
 

@@ -14,17 +14,12 @@ public class TrainingCancelPage extends BasePage {
     }
 
     public TrainingDetailsPage keepTraining() {
-        clickAndWaitForNewPage("btn-cancel");
+        clickAndWaitForNewPage("btn-cancel"); // Clicks "Keep training" (btn-cancel) and waits for the details page.
         return new TrainingDetailsPage(driver, wait);
     }
 
     public TraineeTrainingsPage confirmCancelAsTrainee() {
-        clickAndWaitForNewPage("btn-confirm-cancel");
+        clickAndWaitForNewPage("btn-confirm-cancel"); // Confirms the cancellation, which deletes the training, and waits for the trainee's list.
         return new TraineeTrainingsPage(driver, wait);
-    }
-
-    public TrainerTrainingsPage confirmCancelAsTrainer() {
-        clickAndWaitForNewPage("btn-confirm-cancel");
-        return new TrainerTrainingsPage(driver, wait);
     }
 }

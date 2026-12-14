@@ -7,14 +7,13 @@ public class ErrorPage extends BasePage {
 
     public static final String FORBIDDEN = "page-error-403";
     public static final String NOT_FOUND = "page-error-404";
-    public static final String GENERIC = "page-error";
 
     public ErrorPage(WebDriver driver, WebDriverWait wait, String rootTestId) {
         super(driver, wait, rootTestId);
     }
 
     public static ErrorPage open(WebDriver driver, WebDriverWait wait, String path, String rootTestId) {
-        openPath(driver, path);
+        openPath(driver, path); // Opens a URL that is expected to end on this error page.
         return new ErrorPage(driver, wait, rootTestId);
     }
 
@@ -23,7 +22,7 @@ public class ErrorPage extends BasePage {
     }
 
     public TraineeProfilePage backToHomeAsTrainee() {
-        clickAndWaitForNewPage("link-home");
+        clickAndWaitForNewPage("link-home"); // Clicks "Back to home"; "/" redirects a trainee to the profile.
         return new TraineeProfilePage(driver, wait);
     }
 }

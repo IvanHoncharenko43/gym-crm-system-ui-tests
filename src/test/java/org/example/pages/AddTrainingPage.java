@@ -13,14 +13,14 @@ public class AddTrainingPage extends BasePage {
     }
 
     public static AddTrainingPage open(WebDriver driver, WebDriverWait wait) {
-        openPath(driver, "/trainings/new");
+        openPath(driver, "/trainings/new"); // Opens the add training page by URL.
         return new AddTrainingPage(driver, wait);
     }
 
     public String trainerOptionLabel(String trainerUsername) {
-        return new Select(find("input-trainer")).getOptions().stream()
-                .filter(option -> trainerUsername.equals(option.getDomProperty("value")))
-                .map(option -> option.getText().trim())
+        return new Select(find("input-trainer")).getOptions().stream() // Reads all options of the trainer dropdown.
+                .filter(option -> trainerUsername.equals(option.getDomProperty("value"))) // Picks the option whose value is the trainer username.
+                .map(option -> option.getText().trim()) // Reads the visible label, e.g "Jane Smith (YOGA)".
                 .findFirst()
                 .orElse("");
     }
@@ -30,15 +30,15 @@ public class AddTrainingPage extends BasePage {
     }
 
     public AddTrainingPage fill(String trainerUsername, String trainingName, LocalDate date, int durationMinutes) {
-        new Select(find("input-trainer")).selectByValue(trainerUsername);
-        type("input-trainingName", trainingName);
-        setDate("input-trainingDate", date);
-        type("input-duration", String.valueOf(durationMinutes));
+        new Select(find("input-trainer")).selectByValue(trainerUsername); // Selects the trainer by username.
+        type("input-trainingName", trainingName); // Types the training name.
+        setDate("input-trainingDate", date); // Sets the training date without depending on the browser locale.
+        type("input-duration", String.valueOf(durationMinutes)); // Types the duration in minutes.
         return this;
     }
 
     public TraineeTrainingsPage submit() {
-        clickAndWaitForNewPage("btn-save");
+        clickAndWaitForNewPage("btn-save"); // Saves the training and waits for the trainings list.
         return new TraineeTrainingsPage(driver, wait);
     }
 }

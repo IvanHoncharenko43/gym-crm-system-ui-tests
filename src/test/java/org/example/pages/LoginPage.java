@@ -10,7 +10,7 @@ public class LoginPage extends BasePage {
     }
 
     public static LoginPage open(WebDriver driver, WebDriverWait wait) {
-        openPath(driver, "/login");
+        openPath(driver, "/login"); // Opens the login page by URL.
         return new LoginPage(driver, wait);
     }
 
@@ -27,14 +27,14 @@ public class LoginPage extends BasePage {
     public LoginPage loginExpectingError(String username, String password) {
         submitCredentials(username, password);
         LoginPage page = new LoginPage(driver, wait);
-        page.visible("error-form");
+        page.visible("error-form"); // Waits for the error, which is shown only after the redirect to /login?error.
         return page;
     }
 
     private void submitCredentials(String username, String password) {
-        type("input-username", username);
-        type("input-password", password);
-        clickAndWaitForNewPage("btn-login");
+        type("input-username", username); // Types the username.
+        type("input-password", password); // Types the password.
+        clickAndWaitForNewPage("btn-login"); // Submits the form and waits until the login page is replaced.
     }
 
     public String formError() {

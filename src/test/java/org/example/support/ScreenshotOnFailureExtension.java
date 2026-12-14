@@ -26,7 +26,7 @@ public class ScreenshotOnFailureExtension implements AfterTestExecutionCallback 
         Files.createDirectories(dir);
         String name = context.getRequiredTestClass().getSimpleName() + "_"
                 + context.getDisplayName().replaceAll("[^A-Za-z0-9_-]", "_") + ".png";
-        Path shot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath();
+        Path shot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath(); // Captures the browser window while it still shows the failed state.
         Files.copy(shot, dir.resolve(name), StandardCopyOption.REPLACE_EXISTING);
     }
 }

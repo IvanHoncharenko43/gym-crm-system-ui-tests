@@ -13,7 +13,7 @@ public class TrainerTrainingsPage extends BasePage {
     }
 
     public static TrainerTrainingsPage open(WebDriver driver, WebDriverWait wait) {
-        openPath(driver, "/trainer/trainings");
+        openPath(driver, "/trainer/trainings"); // Opens the trainer's trainings list by URL.
         return new TrainerTrainingsPage(driver, wait);
     }
 
@@ -31,10 +31,5 @@ public class TrainerTrainingsPage extends BasePage {
 
     public String emptyState() {
         return text("empty-state");
-    }
-
-    public TrainingDetailsPage openDetails(String trainingName) {
-        clickAndWaitForNewPage(table.detailsLink(trainingName));
-        return new TrainingDetailsPage(driver, wait);
     }
 }

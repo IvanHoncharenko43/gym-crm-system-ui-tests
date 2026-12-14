@@ -42,8 +42,8 @@ public final class TestConfig {
         return switch (browser()) {
             case "edge" -> {
                 EdgeOptions options = new EdgeOptions();
-                options.setExperimentalOption("prefs", NO_PASSWORD_MANAGER);
-                options.addArguments(REDUCED_MOTION);
+                options.setExperimentalOption("prefs", NO_PASSWORD_MANAGER); // Turns off the password manager, so its pop ups don't cover the page.
+                options.addArguments(REDUCED_MOTION); // Turns off Bootstrap smooth scrolling, so clicks below the fold land on the target.
                 yield new EdgeDriver(options);
             }
             case "chrome" -> {

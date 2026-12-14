@@ -11,27 +11,27 @@ public class RegisterTraineePage extends BasePage {
     }
 
     public static RegisterTraineePage open(WebDriver driver, WebDriverWait wait) {
-        openPath(driver, "/register/trainee");
+        openPath(driver, "/register/trainee"); // Opens the trainee registration page by URL.
         return new RegisterTraineePage(driver, wait);
     }
 
     public RegisterTraineePage fill(TraineeForm form) {
-        type("input-firstName", form.firstName());
-        type("input-lastName", form.lastName());
-        setDate("input-dateOfBirth", form.dateOfBirth());
-        type("input-address", form.address());
-        type("input-password", form.password());
-        type("input-confirmPassword", form.confirmPassword());
+        type("input-firstName", form.firstName()); // Types the first name.
+        type("input-lastName", form.lastName()); // Types the last name.
+        setDate("input-dateOfBirth", form.dateOfBirth()); // Sets the date of birth without depending on the browser locale.
+        type("input-address", form.address()); // Types the address.
+        type("input-password", form.password()); // Types the password.
+        type("input-confirmPassword", form.confirmPassword()); // Types the password confirmation.
         return this;
     }
 
     public RegistrationSuccessPage submit() {
-        clickAndWaitForNewPage("btn-save");
+        clickAndWaitForNewPage("btn-save"); // Submits the form and waits for the success page.
         return new RegistrationSuccessPage(driver, wait);
     }
 
     public RegisterTraineePage submitExpectingErrors() {
-        clickAndWaitForNewPage("btn-save");
+        clickAndWaitForNewPage("btn-save"); // Submits the form and waits until the same page is rendered again with errors.
         return new RegisterTraineePage(driver, wait);
     }
 

@@ -16,15 +16,15 @@ public abstract class BaseUiTest {
 
     @BeforeEach
     void startBrowser() {
-        driver = TestConfig.createDriver();
-        driver.manage().window().maximize();
-        wait = new WebDriverWait(driver, TestConfig.timeout());
+        driver = TestConfig.createDriver(); // Starts a new browser for every test
+        driver.manage().window().maximize(); // Maximizes the window, so the desktop layout is used.
+        wait = new WebDriverWait(driver, TestConfig.timeout()); // Creates the explicit wait used by all page objects
     }
 
     @AfterEach
     void quitBrowser() {
         if (driver != null) {
-            driver.quit();
+            driver.quit(); // Closes the browser and ends the WebDriver session.
         }
     }
 
